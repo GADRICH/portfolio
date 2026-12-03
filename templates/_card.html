@@ -1,0 +1,13 @@
+<div class="col-md-6 col-lg-4 reveal">
+  <a href="{{ url_for('project', slug=item.slug) }}"
+     class="text-decoration-none text-reset">
+    <div class="card card-lift">
+      <div class="thumb g{{ item.slug|length % 3 }}">{{ item.title[0] }}</div>
+      <div class="p-4">
+        <h5>{{ item.title }}</h5>
+        <p class="text-body-secondary">{{ item.summary }}</p>
+        <div>{% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+      </div>
+    </div>
+  </a>
+</div>

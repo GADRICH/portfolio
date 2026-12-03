@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Contact - {{ p.name }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container" style="max-width:640px">
+  <h1>Let's talk</h1>
+  <p class="text-body-secondary mb-4">Send a message, or email <a href="mailto:{{ p.email }}">{{ p.email }}</a>.</p>
+  <form method="POST" class="position-relative">
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+    <div class="mb-3"><input class="form-control form-control-lg" name="name" placeholder="Your name" required></div>
+    <div class="mb-3"><input class="form-control form-control-lg" type="email" name="email" placeholder="Your email" required></div>
+    <div class="mb-3"><textarea class="form-control form-control-lg" name="message" rows="5" placeholder="Your message" required></textarea></div>
+    <button class="btn btn-accent w-100">Send message</button>
+  </form>
+</div></section>
+{% endblock %}

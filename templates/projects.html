@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Projects - {{ p.name }}{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+  <h1 class="mb-2">Projects</h1><p class="text-body-secondary mb-4">Things I have built and taught.</p>
+  <div class="row g-4">{% for item in projects %}{% include "_card.html" %}{% endfor %}</div>
+</div></section>
+{% endblock %}

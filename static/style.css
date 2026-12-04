@@ -570,3 +570,47 @@ footer a:hover {
 .narrow > * {
   max-width: 820px;
 }
+
+/* v3.1: docked nav, keeps sticky working */
+body {
+  overflow-x: clip;
+}
+.hero {
+  overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .tabbar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-width: 1px 0 0;
+    box-shadow: none;
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+    background: var(--bs-body-bg);
+  }
+  .tabbar a {
+    position: relative;
+    border-radius: 12px;
+    padding: 0.4rem 0;
+  }
+  .tabbar a.active {
+    background: none;
+    box-shadow: none;
+    color: var(--accent);
+  }
+  .tabbar a.active::before {
+    content: "";
+    position: absolute;
+    top: -0.35rem;
+    left: 30%;
+    right: 30%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--grad);
+  }
+}

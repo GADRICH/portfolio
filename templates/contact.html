@@ -1,15 +1,70 @@
 {% extends "base.html" %}
 {% block title %}Contact - {{ p.name }}{% endblock %}
 {% block content %}
-<section class="section"><div class="container" style="max-width:640px">
-  <h1>Let's talk</h1>
-  <p class="text-body-secondary mb-4">Send a message, or email <a href="mailto:{{ p.email }}">{{ p.email }}</a>.</p>
-  <form method="POST" class="position-relative">
-    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-    <div class="mb-3"><input class="form-control form-control-lg" name="name" placeholder="Your name" required></div>
-    <div class="mb-3"><input class="form-control form-control-lg" type="email" name="email" placeholder="Your email" required></div>
-    <div class="mb-3"><textarea class="form-control form-control-lg" name="message" rows="5" placeholder="Your message" required></textarea></div>
-    <button class="btn btn-accent w-100">Send message</button>
-  </form>
-</div></section>
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow mb-2">Contact</div>
+      <h1 class="mb-2">Let's <span class="grad">talk</span></h1>
+      <p class="text-body-secondary mb-5">Have a project, a question or an opportunity? Send a message and I will get back to you.</p>
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <form method="post" class="position-relative">
+            <input class="hp"
+                   type="text"
+                   name="website"
+                   tabindex="-1"
+                   autocomplete="off">
+            <div class="mb-3">
+              <input class="form-control form-control-lg"
+                     name="name"
+                     placeholder="Your name"
+                     required>
+            </div>
+            <div class="mb-3">
+              <input class="form-control form-control-lg"
+                     type="email"
+                     name="email"
+                     placeholder="Your email"
+                     required>
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control form-control-lg"
+                        name="message"
+                        rows="6"
+                        placeholder="Your message"
+                        required></textarea>
+            </div>
+            <button class="btn btn-accent w-100">Send message <i class="bi bi-send ms-1"></i></button>
+          </form>
+        </div>
+        <div class="col-lg-5">
+          <a class="contact-card"
+             href="mailto:{{ p.email }}"><span class="icon-box"><i class="bi bi-envelope"></i></span>
+            <div>
+              <small class="text-body-secondary">Email</small>
+              <div class="fw-semibold">{{ p.email }}</div>
+            </div>
+          </a>
+          <div class="contact-card">
+            <span class="icon-box"><i class="bi bi-geo-alt"></i></span>
+            <div>
+              <small class="text-body-secondary">Location</small>
+              <div class="fw-semibold">Enugu, Nigeria</div>
+            </div>
+          </div>
+          {% for n, u in p.socials.items() %}
+            <a class="contact-card"
+               href="{{ u }}"
+               target="_blank"
+               rel="noopener"><span class="icon-box"><i class="bi bi-{{ n|lower }}"></i></span>
+              <div>
+                <small class="text-body-secondary">Find me on</small>
+                <div class="fw-semibold">{{ n }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
 {% endblock %}

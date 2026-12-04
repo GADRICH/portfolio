@@ -7,7 +7,7 @@ PROFILE = {
     "bio": "I design and build web projects with Python and Flask, and I teach "
            "programming and digital skills to students. I like clean code, "
            "simple tools, and projects that people actually use.",
-    "email": "you@example.com",
+    "email": "ozoezegadite@gmail.com",
     "socials": {
         "GitHub": "https://github.com/Gadrich",
         "LinkedIn": "https://linkedin.com/in/richard-ozoeze",

@@ -105,6 +105,12 @@ def sitemap():
     return Response(xml, mimetype="application/xml")
 
 
+@app.route("/google0bb6ef9479d7155b.html")
+def google_verification_file():
+    """Proves to Google Search Console that this site is mine. Keep it, or verification is lost."""
+    return Response("google-site-verification: google0bb6ef9479d7155b.html", mimetype="text/html")
+
+
 @app.route("/favicon.ico")
 def favicon():
     return redirect(url_for("static", filename="icons/favicon-48.png"), code=301)

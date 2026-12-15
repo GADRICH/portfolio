@@ -1,6 +1,10 @@
 {% extends "base.html" %}
-{% block title %}About — {{ p.name }}{% endblock %}
-{% block description %}{{ p.name }} is a web developer from Enugu, Nigeria, growing into cloud engineering.{% endblock %}
+{% block title %}About {{ p.name }} — Web Developer in {{ p.city }}{% endblock %}
+{% block description %}{{ p.name }} is a self-taught web developer from {{ p.location }}, an Economics graduate of UNN, now growing into cloud engineering on AWS.{% endblock %}
+{% block og_type %}profile{% endblock %}
+{% block schema %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": schema_graph + [{"@type": "ProfilePage", "url": canonical, "name": self.title(), "mainEntity": {"@id": site_url + "/#person"}}]}|tojson }}</script>
+{% endblock %}
 {% block content %}
   <header class="page-head wrap">
     <p class="label">About</p>
@@ -11,7 +15,7 @@
     <div class="about-grid">
       <aside class="about-aside">
         <figure class="portrait">
-          <img src="{{ url_for('static', filename='images/image.jpeg') }}" alt="Portrait of {{ p.name }}" width="809" height="850">
+          <img src="{{ url_for('static', filename='images/image.jpeg') }}" alt="Portrait of {{ p.name }}" width="809" height="850" loading="lazy">
           <figcaption>{{ p.name }}, {{ p.location }}</figcaption>
         </figure>
       </aside>

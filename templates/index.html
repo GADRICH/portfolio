@@ -3,7 +3,7 @@
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <p class="label">{{ p.role }}</p>
+        <p class="label">{{ p.name }} — {{ p.role }}</p>
         <h1 class="display">{{ p.tagline }}</h1>
         <p class="lede">{{ p.bio }}</p>
         <div class="actions">
@@ -16,7 +16,7 @@
         </div>
       </div>
       <figure class="portrait">
-        <img src="{{ url_for('static', filename='images/image.jpeg') }}" alt="Portrait of {{ p.name }}" width="809" height="850">
+        <img src="{{ url_for('static', filename='images/image.jpeg') }}" alt="Portrait of {{ p.name }}, web developer in {{ p.location }}" width="809" height="850" fetchpriority="high">
       </figure>
     </div>
 

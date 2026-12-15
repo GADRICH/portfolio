@@ -7,8 +7,14 @@ PROFILE = {
     "bio": "I design and build web projects with Python, Flask and React, then deploy "
            "and run them myself on AWS. I like clean code, simple tools, and "
            "projects that people actually use.",
+    # What Google shows under your name in search results (aim for 120-160 characters).
+    "seo_description": "Richard Ozoeze is a web developer and aspiring cloud engineer in Enugu, "
+                       "Nigeria, building Python, Flask and React apps and deploying them on AWS.",
     "email": "ozoezegadite@gmail.com",
     "location": "Enugu, Nigeria",
+    "city": "Enugu",
+    "country_code": "NG",
+    "education": "University of Nigeria, Nsukka",
     "status": "Available for projects",
     # Short "right now" facts shown under the homepage intro.
     "now": [

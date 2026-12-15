@@ -5,7 +5,8 @@ from email.message import EmailMessage
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, redirect, url_for, flash, abort
+from flask import Flask, Response, render_template, request, redirect, url_for, flash, abort
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from data import PROFILE, SERVICES, SKILLS, PROJECTS
 
@@ -13,6 +14,20 @@ load_dotenv(Path(__file__).parent / ".env")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
+# Trust the X-Forwarded-* headers Nginx sends, so generated URLs use https and the real host.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+
+# The site's public address. Override with SITE_URL in .env if the domain ever changes.
+# Search engines need one fixed address for canonical links and the sitemap.
+SITE_URL = os.environ.get("SITE_URL", "https://www.richieoz.space").rstrip("/")
+
+
+def site_url():
+    return SITE_URL or request.url_root.rstrip("/")
+
+
+def abs_url(path):
+    return site_url() + path
 
 
 def send_email(name, email, message):
@@ -29,9 +44,70 @@ def send_email(name, email, message):
         server.send_message(msg)
 
 
+def person_schema():
+    """schema.org data that tells Google who this site is about."""
+    base = site_url()
+    return {
+        "@type": "Person",
+        "@id": base + "/#person",
+        "name": PROFILE["name"],
+        "url": base + "/",
+        "image": abs_url(url_for("static", filename="images/image.jpeg")),
+        "jobTitle": PROFILE["role"],
+        "description": PROFILE["seo_description"],
+        "email": "mailto:" + PROFILE["email"],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": PROFILE["city"],
+            "addressCountry": PROFILE["country_code"],
+        },
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": PROFILE["education"]},
+        "knowsAbout": [s for group in SKILLS.values() for s in group],
+        "sameAs": [u for n, u in PROFILE["socials"].items() if n != "WhatsApp"],
+    }
+
+
 @app.context_processor
 def inject_profile():
-    return {"p": PROFILE, "year": date.today().year}
+    base = site_url()
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": base + "/#website",
+            "url": base + "/",
+            "name": PROFILE["name"],
+            "publisher": {"@id": base + "/#person"},
+        },
+        person_schema(),
+    ]
+    return {
+        "p": PROFILE,
+        "year": date.today().year,
+        "site_url": base,
+        "canonical": base + request.path,
+        "abs_url": abs_url,
+        "schema_graph": graph,
+        "google_verification": os.environ.get("GOOGLE_SITE_VERIFICATION", ""),
+    }
+
+
+@app.route("/robots.txt")
+def robots():
+    body = f"User-agent: *\nAllow: /\n\nSitemap: {abs_url(url_for('sitemap'))}\n"
+    return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    pages = [url_for("home"), url_for("projects"), url_for("about"), url_for("contact")]
+    pages += [url_for("project", slug=x["slug"]) for x in PROJECTS]
+    xml = render_template("sitemap.xml", urls=[abs_url(u) for u in pages])
+    return Response(xml, mimetype="application/xml")
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return redirect(url_for("static", filename="icons/favicon-48.png"), code=301)
 
 
 @app.route("/")

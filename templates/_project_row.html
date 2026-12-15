@@ -1,0 +1,11 @@
+<li class="work-item">
+  <a class="work-link" href="{{ url_for('project', slug=item.slug) }}">
+    <span class="work-index">{{ '%02d' % n }}</span>
+    <span class="work-main">
+      <span class="work-title">{{ item.title }}</span>
+      <span class="work-summary">{{ item.summary }}</span>
+    </span>
+    <span class="work-meta">{{ item.kind }}</span>
+    <span class="work-arrow" aria-hidden="true">→</span>
+  </a>
+</li>

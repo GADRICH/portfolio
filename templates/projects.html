@@ -1,8 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Projects - {{ p.name }}{% endblock %}
+{% block title %}Work — {{ p.name }}{% endblock %}
+{% block description %}Projects built and shipped by {{ p.name }}.{% endblock %}
 {% block content %}
-<section class="section"><div class="container">
-  <h1 class="mb-2">Projects</h1><p class="text-body-secondary mb-4">Things I have built and taught.</p>
-  <div class="row g-4">{% for item in projects %}{% include "_card.html" %}{% endfor %}</div>
-</div></section>
+  <header class="page-head wrap">
+    <p class="label">Work</p>
+    <h1 class="page-title">Things I have built and shipped.</h1>
+    <p class="lede">Web apps and websites, built with Python and React and deployed on AWS.</p>
+  </header>
+  <section class="wrap section-tight">
+    <ol class="work-list">
+      {% for item in projects %}{% set n = loop.index %}{% include "_project_row.html" %}{% endfor %}
+    </ol>
+  </section>
+  {% include "_closing.html" %}
 {% endblock %}

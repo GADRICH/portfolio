@@ -1,5 +1,6 @@
 import os
 import smtplib
+from datetime import date
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -30,7 +31,7 @@ def send_email(name, email, message):
 
 @app.context_processor
 def inject_profile():
-    return {"p": PROFILE}
+    return {"p": PROFILE, "year": date.today().year}
 
 
 @app.route("/")
@@ -45,15 +46,16 @@ def projects():
 
 @app.route("/projects/<slug>")
 def project(slug):
-    item = next((x for x in PROJECTS if x["slug"] == slug), None)
-    if item is None:
+    i = next((n for n, x in enumerate(PROJECTS) if x["slug"] == slug), None)
+    if i is None:
         abort(404)
-    return render_template("project.html", item=item)
+    nxt = PROJECTS[(i + 1) % len(PROJECTS)]
+    return render_template("project.html", item=PROJECTS[i], next_item=nxt)
 
 
 @app.route("/about")
 def about():
-    return render_template("about.html", skills=SKILLS)
+    return render_template("about.html", skills=SKILLS, projects=PROJECTS)
 
 
 @app.route("/contact", methods=["GET", "POST"])

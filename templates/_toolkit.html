@@ -1,0 +1,10 @@
+<div class="columns">
+  {% for group, items in skills.items() %}
+    <div class="column">
+      <h3 class="column-title">{{ group }}</h3>
+      <ul class="plain-list">
+        {% for s in items %}<li>{{ s }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>

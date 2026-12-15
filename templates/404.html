@@ -1,4 +1,13 @@
 {% extends "base.html" %}
+{% block title %}Page not found — {{ p.name }}{% endblock %}
 {% block content %}
-<section class="section text-center"><div class="container"><h1>404</h1><p class="lead">That page does not exist.</p><a class="btn btn-accent" href="{{ url_for('home') }}">Go home</a></div></section>
+  <section class="page-head wrap not-found">
+    <p class="label">404</p>
+    <h1 class="page-title">This page doesn't exist.</h1>
+    <p class="lede">The link may be old, or the address may have a typo.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ url_for('home') }}">Back to home</a>
+      <a class="btn btn-ghost" href="{{ url_for('projects') }}">See my work</a>
+    </div>
+  </section>
 {% endblock %}

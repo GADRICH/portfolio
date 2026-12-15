@@ -64,7 +64,7 @@ PROJECTS = [
                    "old server still answering on the same port. Each one taught me more than a "
                    "tutorial could.",
         "tags": ["React", "Flask", "SQLite", "AWS EC2", "S3", "Nginx"],
-        "link": "",
+        "link": "https://9jastreetgame.online/",
     },
     {
         "slug": "business-simulator",

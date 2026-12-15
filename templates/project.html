@@ -4,6 +4,7 @@
 {% block og_type %}article{% endblock %}
 {% block schema %}
 {% set work = {"@type": "CreativeWork", "name": item.title, "headline": item.title, "description": item.description, "url": canonical, "genre": item.kind, "keywords": item.tags|join(", "), "author": {"@id": site_url + "/#person"}} %}
+{% if item.link %}{% set _ = work.update({"sameAs": item.link}) %}{% endif %}
 {% set crumbs = {"@type": "BreadcrumbList", "itemListElement": [
   {"@type": "ListItem", "position": 1, "name": "Home", "item": site_url + "/"},
   {"@type": "ListItem", "position": 2, "name": "Projects", "item": abs_url(url_for("projects"))},

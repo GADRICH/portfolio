@@ -586,6 +586,34 @@ a.label:hover {
 }
 
 /* Two-column label + content */
+.shots .shot {
+  margin: 0;
+}
+
+.shot-lead {
+  margin-block: 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.shot figcaption {
+  margin-top: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+
 .split {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);

@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from flask import Flask, Response, render_template, request, redirect, url_for, flash, abort
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from data import PROFILE, SERVICES, SKILLS, PROJECTS
+from data import PROFILE, SERVICES, SKILLS, PROJECTS, MOVED_PROJECTS
 
 load_dotenv(Path(__file__).parent / ".env")
 
@@ -128,6 +128,8 @@ def projects():
 
 @app.route("/projects/<slug>")
 def project(slug):
+    if slug in MOVED_PROJECTS:
+        return redirect(url_for("project", slug=MOVED_PROJECTS[slug]), code=301)
     i = next((n for n, x in enumerate(PROJECTS) if x["slug"] == slug), None)
     if i is None:
         abort(404)

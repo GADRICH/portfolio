@@ -25,6 +25,14 @@
     </dl>
   </header>
 
+  {% if item.images %}
+    {% set file, alt = item.images[0] %}
+    <figure class="wrap shot shot-lead">
+      <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ alt }}" width="1600" height="1000">
+      <figcaption>{{ alt }}</figcaption>
+    </figure>
+  {% endif %}
+
   <section class="wrap section-tight">
     <div class="split">
       <h2 class="label">Overview</h2>
@@ -45,6 +53,17 @@
       </div>
     </div>
   </section>
+
+  {% if item.images and item.images|length > 1 %}
+    <section class="wrap section-tight shots" aria-label="More screenshots">
+      {% for file, alt in item.images[1:] %}
+        <figure class="shot">
+          <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ alt }}" width="1600" height="1000" loading="lazy">
+          <figcaption>{{ alt }}</figcaption>
+        </figure>
+      {% endfor %}
+    </section>
+  {% endif %}
 
   {% if next_item and next_item.slug != item.slug %}
     <nav class="wrap pager" aria-label="Next project">

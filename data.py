@@ -41,6 +41,8 @@ SKILLS = {
     "Cloud & ops": ["AWS EC2", "AWS S3", "Linux (Ubuntu)", "Nginx", "Gunicorn", "systemd", "DNS & HTTPS", "Git & GitHub"],
 }
 
+# "images" are files in static/images/ with a short description of each.
+# The first one is shown large at the top of the project page.
 PROJECTS = [
     {
         "slug": "deploydiary",
@@ -63,6 +65,10 @@ PROJECTS = [
         "lessons": "Getting separate AWS services to work as one site. CloudFront has to send page "
                    "requests to S3 and API requests to EC2, the database must stay private so only "
                    "the server can reach it, and image uploads need exactly the right permissions.",
+        "images": [
+            ("projects/deploydiary-home.webp", "DeployDiary home page"),
+            ("projects/deploydiary-post.webp", "A DeployDiary blog post"),
+        ],
         "tags": ["React", "Flask", "PostgreSQL", "AWS EC2", "RDS", "S3", "CloudFront", "Route 53"],
         "link": "https://deploydiary.com/",
     },
@@ -73,7 +79,7 @@ PROJECTS = [
         "summary": "A number-guessing game with Naija flavour and AI rivals who talk back in Pidgin, live on AWS.",
         "description": "I built a game, then put it live on AWS. You pick a number from 1 to 5, back it "
                        "with your naira (play money only, no real betting) and take on three AI rivals "
-                       "who talk back in Pidgin: Mama Put, Area Boy and Oga Chairman.",
+                       "who talk back in Pidgin: Guy Man, Area Boy and Oga Chairman.",
         "details": [
             "A wallet that keeps what you win, plus a daily bonus",
             "Bank and friend loans for when you go broke",
@@ -87,24 +93,37 @@ PROJECTS = [
                    "that would not resolve, a firewall rule that locked out my own connection, and an "
                    "old server still answering on the same port. Each one taught me more than a "
                    "tutorial could.",
+        "images": [
+            ("projects/streetbet-rivals.webp", "Choosing a rival and a buy-in in StreetBet"),
+            ("projects/streetbet-home.webp", "StreetBet welcome page"),
+        ],
         "tags": ["React", "Flask", "SQLite", "AWS EC2", "S3", "Nginx"],
         "link": "https://9jastreetgame.online/",
     },
     {
-        "slug": "business-simulator",
-        "title": "Business Simulation Platform",
-        "kind": "Web application",
-        "summary": "An educational Flask app where secondary school students run a pretend business.",
-        "description": "A classroom tool that lets secondary school students make business decisions "
-                       "and see the results. Built to make economics and entrepreneurship hands-on.",
+        "slug": "market-day",
+        "title": "Market Day",
+        "kind": "Educational game",
+        "summary": "A classroom game where Nigerian students learn economics by running a market stall.",
+        "description": "Students start with play money and twelve market days to grow it. Each morning "
+                       "they read the news, buy stock and set a price. Then they watch shoppers choose "
+                       "between their stall and their rivals, and find out why in the evening report.",
         "details": [
-            "Separate teacher and admin dashboards",
-            "Student notifications and a monthly decision phase",
-            "Six Nigerian business types to choose from",
-            "A Pidgin mini-game for extra engagement",
+            "Three products that behave differently: puff-puff, zobo and phone chargers",
+            "Computer rivals with their own pricing styles: cheapest, premium and copycat",
+            "Weather, fuel prices and salary days that change what shoppers do",
+            "Evening reports that explain ideas like demand, shortage and competition",
+            "Saved results, grades, a class leaderboard and a teacher view",
         ],
-        "tags": ["Flask", "SQLAlchemy", "PostgreSQL", "Celery"],
-        "link": "",
+        "built_with": "The game is a React app that runs in the browser. Flask handles accounts, pages "
+                      "and saved results, with PostgreSQL as the database. It is hosted on Render.",
+        "images": [
+            ("projects/market-day-market.webp", "Shoppers choosing between four stalls in Market Day"),
+            ("projects/market-day-morning.webp", "Setting a price and buying stock in the morning"),
+            ("projects/market-day-home.webp", "Market Day home page"),
+        ],
+        "tags": ["React", "Flask", "SQLAlchemy", "PostgreSQL", "Render"],
+        "link": "https://market-day-vjdw.onrender.com/",
     },
     {
         "slug": "portfolio-site",
@@ -118,18 +137,16 @@ PROJECTS = [
             "Kept running with systemd",
             "Code managed in Git",
         ],
+        "images": [
+            ("projects/portfolio-home.webp", "Portfolio home page"),
+            ("projects/portfolio-dark.webp", "Projects page in dark mode"),
+        ],
         "tags": ["Flask", "AWS EC2", "Nginx", "Git"],
         "link": "",
     },
-    {
-        "slug": "landing-page",
-        "title": "Startup Landing Page",
-        "kind": "Website",
-        "summary": "A one-page site with a waitlist form, deployed on AWS.",
-        "description": "A responsive landing page using Flask and Bootstrap 5, served by Gunicorn "
-                       "and Nginx on an Ubuntu EC2 server.",
-        "details": [],
-        "tags": ["Flask", "Bootstrap", "AWS"],
-        "link": "",
-    },
 ]
+
+# Old project addresses that may still be in Google or in shared links, and where they go now.
+MOVED_PROJECTS = {
+    "business-simulator": "market-day",
+}

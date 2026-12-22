@@ -43,6 +43,30 @@ SKILLS = {
 
 PROJECTS = [
     {
+        "slug": "deploydiary",
+        "title": "DeployDiary",
+        "kind": "Blog platform",
+        "summary": "A full blog platform I built to learn AWS by running something real on it.",
+        "description": "DeployDiary is my blog about cloud and deployment, and the blog itself is the "
+                       "project. Anyone can read and comment without an account, and I write, edit and "
+                       "moderate everything from my own admin area.",
+        "details": [
+            "Private admin area with a Markdown editor and cover image uploads",
+            "Comments that wait for my approval before they appear",
+            "Search across posts, tags and categories",
+            "Light and dark mode, with a layout that works on phones",
+            "Sitemap, RSS feed and search-friendly post pages",
+        ],
+        "built_with": "React on the front and a Flask API on the back, with hand-written SQL to "
+                      "PostgreSQL on Amazon RDS. S3 stores the site files and images, CloudFront "
+                      "delivers them over HTTPS, the API runs on EC2, and Route 53 handles the domain.",
+        "lessons": "Getting separate AWS services to work as one site. CloudFront has to send page "
+                   "requests to S3 and API requests to EC2, the database must stay private so only "
+                   "the server can reach it, and image uploads need exactly the right permissions.",
+        "tags": ["React", "Flask", "PostgreSQL", "AWS EC2", "RDS", "S3", "CloudFront", "Route 53"],
+        "link": "https://deploydiary.com/",
+    },
+    {
         "slug": "streetbet",
         "title": "StreetBet",
         "kind": "Web game",

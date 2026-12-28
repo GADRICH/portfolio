@@ -101,29 +101,33 @@ PROJECTS = [
         "link": "https://9jastreetgame.online/",
     },
     {
-        "slug": "market-day",
-        "title": "Market Day",
+        "slug": "strefia",
+        "title": "Strefia",
         "kind": "Educational game",
-        "summary": "A classroom game where Nigerian students learn economics by running a market stall.",
-        "description": "Students start with play money and twelve market days to grow it. Each morning "
+        "summary": "A free classroom game where students learn economics by running a stall in a Nigerian street market.",
+        "description": "Students start with play money and seven market days to grow it. Each morning "
                        "they read the news, buy stock and set a price. Then they watch shoppers choose "
-                       "between their stall and their rivals, and find out why in the evening report.",
+                       "between their stall and their rivals, and find out why in the evening report. "
+                       "The name comes from street and afia (or ahia), the Igbo word for market. "
+                       "It was called Market Day before.",
         "details": [
+            "A 3D street market where shoppers walk up, compare prices and buy",
             "Three products that behave differently: puff-puff, zobo and phone chargers",
             "Computer rivals with their own pricing styles: cheapest, premium and copycat",
-            "Weather, fuel prices and salary days that change what shoppers do",
             "Evening reports that explain ideas like demand, shortage and competition",
-            "Saved results, grades, a class leaderboard and a teacher view",
+            "A class page where teachers can see each student's decisions",
+            "Free lesson pages on demand and supply, inflation and price controls",
         ],
-        "built_with": "The game is a React app that runs in the browser. Flask handles accounts, pages "
-                      "and saved results, with PostgreSQL as the database. It is hosted on Render.",
+        "built_with": "The game is a React app that runs in the browser, with the market drawn in "
+                      "Three.js. Flask handles accounts, pages and saved results, with PostgreSQL on "
+                      "Amazon RDS. It runs on EC2 behind Nginx, and CloudFront delivers it over HTTPS.",
         "images": [
-            ("projects/market-day-market.webp", "Shoppers choosing between four stalls in Market Day"),
-            ("projects/market-day-morning.webp", "Setting a price and buying stock in the morning"),
-            ("projects/market-day-home.webp", "Market Day home page"),
+            ("projects/strefia-market.webp", "Shoppers choosing between four stalls in Strefia"),
+            ("projects/strefia-morning.webp", "Setting a price and buying stock in the morning"),
+            ("projects/strefia-evening.webp", "The evening report, explaining what happened and why"),
         ],
-        "tags": ["React", "Flask", "SQLAlchemy", "PostgreSQL", "Render"],
-        "link": "https://market-day-vjdw.onrender.com/",
+        "tags": ["React", "Three.js", "Flask", "PostgreSQL", "AWS EC2", "RDS", "CloudFront", "Nginx"],
+        "link": "https://strefia.deploydiary.com/",
     },
     {
         "slug": "portfolio-site",
@@ -148,5 +152,6 @@ PROJECTS = [
 
 # Old project addresses that may still be in Google or in shared links, and where they go now.
 MOVED_PROJECTS = {
-    "business-simulator": "market-day",
+    "business-simulator": "strefia",
+    "market-day": "strefia",
 }
